@@ -71,6 +71,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;font:14px inherit;font-family:inherit;cursor:pointer;padding:10px 0;min-height:44px}
 .err{color:var(--red);font-weight:600;min-height:1.4em;margin-top:8px}
 .tirou{font-size:clamp(40px,7vw,56px);color:var(--red);margin:.1em 0 .2em;overflow-wrap:anywhere}
+.tok{letter-spacing:.3em;text-transform:uppercase;max-width:200px}
+.note-aberto{background:light-dark(#fff3d6,#2c2410);border-radius:12px;padding:10px 12px;font-size:15px;margin:14px 0 0}
+.tokshow{background:light-dark(#fff3d6,#2c2410);border-radius:14px;padding:12px 16px;margin-top:12px}
+.tokshow p{margin:.2em 0}
+.tokval{font:800 34px/1.1 "Nunito Sans",system-ui,sans-serif;letter-spacing:.25em;color:var(--red)}
 [hidden]{display:none!important}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.env{max-width:340px;margin-top:44%}}
 </style></head><body>
@@ -94,6 +99,8 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
         <div id="pinbox"><label for="pin" id="pinlabel">4 últimos dígitos do seu celular</label>
         <input id="pin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" pattern="\d{4}" placeholder="0000"></div>
         <p class="mut" id="resp" hidden>Esse envelope só abre com o celular de um dos responsáveis.</p>
+        <div id="tokbox" hidden><p class="note-aberto" id="tokmsg"></p><label for="tok">Código da primeira abertura</label>
+        <input id="tok" class="pin tok" autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="ABC12"></div>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" id="go" type="submit">Abrir meu envelope</button>
       </form>
@@ -107,13 +114,15 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
         <p>Você tirou</p>
         <div class="big tirou" id="tname"></div>
         <p>Guarda segredo até o dia da troca. Esse nome é seu e não muda: o sorteio já foi feito uma vez só pra todo mundo.</p>
+        <div class="tokshow" id="tokshow" hidden><p>Seu código pra ver de novo:</p><div class="tokval" id="tokval"></div><p class="mut">Anota ou tira print. Neste celular a página já lembra sozinha, mas em outro aparelho vai pedir esse código.</p></div>
+        <p class="mut" id="tokinfo" hidden></p>
         <button class="link sair" type="button">Sair deste aparelho</button>
       </div>
     </div>
   </div>
 </div></section>
 
-<script type="application/json" id="dados">{"id":"KdaX27qV","titulo":"Amigo secreto da família Adriano","iter":200000,"pessoas":[{"nome":"Adriana","locks":[{"salt":"OnlpEoPGl105eI5nA8FHCg==","iv":"VqZhoukNIYgPneEs","ct":"rBOVwfpB/7SIJu3pDwZiVIBJxDQjBH9sYxDAE34kjkE0qtBvMPEpngmPKwZppahyVSRPbJfzjIXcxGfaXGQQsK7gyoJ3SCTLazWLmVD/fDyhQJM9dGPK6i+/TDRff94pZHHAiCBfcK9qPWFbiKEeJfiFkwdytB6b8DnD5+dOhRs9QQHe0Hg+"}]},{"nome":"Ana Carol","locks":[{"salt":"kviBfnAO2CwJhYcBkP9qFw==","iv":"Z0sjKy63Lkh/ndDE","ct":"kqQWrnTBd+k/mFloYTc9Gexyj4HZSgc7uoL5sfAKnoLzd818iJleXpSFCzpI8ye8A3cmsR7jwpmpIiuLZ3I7hQX40eJVRci3iiUWp0fe/uV/9zmmITx0sdlOln1QKlZw6tnDOX+4Xt7kS0i7/TKQycxZWQQ5cJYIWSJDN6nfj7/IkAc="}]},{"nome":"Bernardo","resp":true,"locks":[{"salt":"YfstfIV171LErv6QPoSP/Q==","iv":"aTE0Bj2yY9shI0ix","ct":"6cPN+DwmsXC8NSmm4ji2kMI1r3gB3eU2PiXm5aRrcCEOcPQWUSBoVLTCd+JNpzarEm1W+vQV2FtjGcFy/rxE09eT8tyBzRkcHdPi4ALmOv+wRt9g2sVMU+/qPYMGfmhqiAO42kZgi4gnmlWEvDCBAhmJ5HGzRKrn3LbR/wGXVLEfZoBzxw=="},{"salt":"e2q+qUqql+53sNCQ1DocyA==","iv":"qxLKW6lOkEvunO2R","ct":"y+vfS+wuv9IkBLC5d+3gmWdyLQ8Mf8DUQhqF4BKnUBJEkhcJAuXZaKjvu+s/cbMfqJDIz3D/jMuHZsVU5BqP6blsdHJUeffZweR4AcGMsHAFyuj9ssH1b6EiFjJ9D0Ich+IKGUTOhQTykyR3ovvDsVwTmKwGBPoTT5iVYAstntch05NQLg=="}]},{"nome":"Bianca","locks":[{"salt":"vAumQO2S8G792qJnzFj9tg==","iv":"pPnfyRvYkfEJRtpC","ct":"6qKGe0hpxV2kRF0RYyCkCsYa5TuZn05TVlOVu7CvnsCQOnvrV1vMk4XUdJScPNNPEzylOlkwjIDtWVJxima19+63w0cXCCwuHrAZFOQqlTdXaJxWCZOILntnC/99glP2DllK8HcvOE2KJIhzyY89zyXykqed7z4X1fJh3ZdMr6WmbOmrkUdn1w=="}]},{"nome":"César","locks":[{"salt":"Assl/yFCK2nJXK3rZ/wjUg==","iv":"8zf7V/D51HmdTDWj","ct":"A1ZHGL3zbG1WR9n/u2U9iLNk3FyJYeb6Nua4QCS+qDFI+azRQ3RSGLSXpL6MVJfGHb8d+x6EFfPiZHwGRYskABNDwTjJv0U8wgOSjyraZRHCbYMQtX3QiNMx2AByaDU78LhZM4KLmrcEFjjf5r+IJg6+KVCqDT9aReYl8hzlgL11ku+l5g=="}]},{"nome":"Clara","resp":true,"locks":[{"salt":"XoTGoD7v5b52UnfFHvhy9w==","iv":"4TgZje3QnQKuVxLC","ct":"DbXunt1zQqpr2X1rCJ6RzX2NC5bm8nBxtc9qitl3QFNVQWdo0oquKnDbmhPk7KVS+Xcm1NH1DsPVcM8cKgl6l7sz12x2/NBo6wz/vqd6DI/PKe/+/79LRkBZDusy10CZFnhb1R8ildXUDLfssz3+nxy/doz9dLLe3jHUVNicCQlKkjASH826"},{"salt":"o8XZa7Xm9Urpz/97rYe/fg==","iv":"qUacWb686CL5BOsq","ct":"WxD8dScmAjMTodgmKW9h/BlujTVAtCipOZC2maqucuxcRK3klJTnPK9n6+715wWZiJQcbg7geHIjI7UNYqid32IIISXNCW7jXRZlnQilDF1EkrALOUbXVq9BQ1wMK81Yz1LsRXROaMTMxgy7B9/hk8KPLuddktGi8LiOx9wprXQqixcezLks"}]},{"nome":"Danilo","locks":[{"salt":"WWsMDdxdpAhcUWqXJ9Lk1w==","iv":"CBBPOkl2K+AiZFWU","ct":"fSSgflsNZ28OWdr4hbqLwraSjcUBOBl9wjiISjEZwKqseX5K5PLbCF92BFPeRzJCnQJFLO/m2uawdaAfN0syfHAWV8KGqeDyieElRzIkcTX/lWQGlwxXDkeSHZHtmvAY3VOKNYVntdOr1GCk73rFr77388d62XzzfUlCw1zYR1VmlLKQa+8="}]},{"nome":"Fernanda","locks":[{"salt":"hPhxHCYQUDuLp5hA3mP7Vw==","iv":"1b+8nR+j9bTKLFRz","ct":"Ls9sM4qmp9kIPEP+GtRVZ/2HsvVEYwrzMPNlyY2axN5TZZbekwE8WQGcdPpXtg0w4D3oLZDPaRQRP0aY2sxlbz17TvdLGoeGHj926A54a0UmZRMJlVr8sMXWK8FjX+jPtS5SKHwgtF/fWbmKJHX6/b/b85lVL3wF8vjxm+wlZetUi6YId1g="}]},{"nome":"Henrique","locks":[{"salt":"gjRhqyei4089lTx7A25JGg==","iv":"4r117OKjoYA2TkDR","ct":"DeejTkreJoGogTMVhrPEMgNOiGt1/YENSCoYLtfhlGtssBkQzGFS3aAGsv1b7LRoy6EJLeZH/Z+jD8uCeqstDvIqnc+9dFYi4NEex37dpUmtYz+DTsvBMYhobeJhFn841g8rWN3pN9CMu7V3ozvasqDfN7sXSrffJ4YRh6oP9PtT9uFlXA=="}]},{"nome":"Ismael","locks":[{"salt":"jD6v4YdOQ20iDFg6zU7alA==","iv":"5LoHJ0LhBbsWaHUI","ct":"C5qwqUuRR/q5Yqmyhz2J/ZhislsR+G9sXzKSognZDNSfwRUCMPmElSllV3ZQhfr3bYbJ52YE3w1NO5AvVtMIPZYDqv0+mM4dZ4yHNnsQfP9oj3PL+M5IIXQrGQWeHNUmMi/jUEEoziQ2EnF8SCIYFVd4QZ1DrqGhqqIxBypVv20riqpuy64V"}]},{"nome":"Jalmir","locks":[{"salt":"PJ9lsuZguAZ1/l9DDnlW4Q==","iv":"gW1PAWMVc3FMlkj1","ct":"qxTrfHi5Nvi+leB3UcKqDDogxEnVWL6MBvVfU6JJhq0sROySrQmF3J/+MzbY7HQTwlwcK9t4rjEdue5CTY/huIMnUM74gPjdW01jFHktBmDsYFZ/VGh2g62x5B0L+tDQinBLL09De6ab8mp/kR9xUidXUhQ8ErYKpnLzr/yvPddIknjuPlA="}]},{"nome":"Jane","locks":[{"salt":"OF8h2/mIR+LhMfH3rDpfSw==","iv":"rrsmQ4lS1bpI72qJ","ct":"Mw6PIcLugHUetnbWKPIGUmH1HQQcQBqF2zt0s0vWJjtQeXkAvlKqNxA2N2yK0/5c5lpHRgu1vqtrV7wmr7PY0L8Roo71QBsAtTV355tCQU6WZy1Hv0Ojgep+cuAEUPKwckv3TTlFAGizbETr6b1Bgvh7vma2dPjDTPKWk2QuXlswDvY5"}]},{"nome":"Julia","resp":true,"locks":[{"salt":"8kz5Qy62ygff/ADXsG55OQ==","iv":"jIxbbE1mSGTd//8b","ct":"yHIJzoC8IUrjhELLJvEUa/RoCLrkRQ5XWmNzIQqa+w6EXDn3ZkxIFX2iiTAiQnK/VMOmQUQwGQF9gFl0lPjfyiUiE9/fu40rg+ooVXu8agi5/zb2kD/p7MVW9O6BtRpNxTf4PyS75/SyRyTWnbVNLpOlX/zGNICGzcug7BtYGSILNtuiXbihJg=="}]},{"nome":"Kelly","locks":[{"salt":"tZQVeHjEWb9yQQeSIdQL2w==","iv":"sMtL6xvlRPlRjY2h","ct":"OjSHCnm/e4uLh5rPHHkb0dh9yxW7I8viHg8pk6xYLKsyUVDGy4S4Iql2M5gOg6cp2zh+hB35iasfFutP5a0qPUNw0yj19w+EMU+VOi2Ju+2GgUuuuY7EBCpsfp3dfB6gt0ZY5HIjFdVbITaO8uWC3pZnmJC2jdenBI8lo7VmcCvXMmbL"}]},{"nome":"Laryssa","locks":[{"salt":"6+cs27/weZF8Bk8K3BYTyQ==","iv":"HYvYYxx0g8icUryo","ct":"7maLAgOjgIuE27XhnqOGZH/kbNNJoqEegUvxMPMrT6ATMa8tmsMgrWFlUl8qptmy2lUCHGRCkk5x0vhOYgCPeLgn/GIEmq7OgxXG5sKat8Qj78dJsU45/uB0+HCVb/Otu7uQL+uxWRjysYRVTrGLAlSty2bkiu2kAFRuNBjIxNpgxIos9jGObc06wR7/CQ=="}]},{"nome":"Luciene","locks":[{"salt":"0EqR0tpMrEVaQf2XRYpN3A==","iv":"HyrhiiEmjwPrzy0k","ct":"eQoGZARvNfT+WDtouKH3KJKfR4el9CSPAN8b7A9BjwvtlkRRyIvixoLg1KpaG65uz2uzUBjkrFWh/Dd7qnNEY8Q91raOSccDb7bXCyw0WdD10TYDFvYbQrDKoMgcJ2sXqdjx9UXNNwmTlUuc6PbEJnNhvkKv5+Efkcav2Y9vhIwQtABT"}]},{"nome":"Mariana","locks":[{"salt":"Cs/Gpg75T+7u9ZHCKKM8OQ==","iv":"oEgy+g2bVuDzBnyq","ct":"cqQysa2JB7YObbvqgZuQCH6RhkCl/xY5QsEZToy888UQGmUlFx+dKi1yioRX7wpljw10aFvI34bwnbdA/9GpUXjanhg8e1GG8UNq5SEWgy3g+2bdRT2ZeQWPDsNmScgdSszNCmfMmgELp756lxc6EIrobs7CJJDyJEpqtn2n2xtTngB/q4ie9Q=="}]},{"nome":"Maurício","locks":[{"salt":"cTpgOrEKuZ8P2kcrBHOJAA==","iv":"xLfgVqJao9cI/7qE","ct":"1Xk5y0LnacyJsQjLAwCisQQbtW3PLKUTsZ8YbVJwD7cKI2TqpRSWLQtj+GOxBGgYNue/wNUXtFybTzNG0kQRRpp37FcarJsK3K6GcB4aqOYL3GdzPub5u76Hrv3/pnyjmW/KA9QEkCao53bjZubTaf0MvqbODLK4J66XMpBciNTu8IEedw=="}]},{"nome":"Miguel","resp":true,"locks":[{"salt":"xLl9C4upT25KRTOdWmFu0g==","iv":"27wOomeeB3ED7hlK","ct":"q+gLF/Va89q8fcnp0o93ozQ1eaOHk2LHErHIwHeMM0txI+fVB4cmw4qVnU8raHbIz1Sc++pl4SPE8GuAHIf6U9WGryONCXYn9T3o3j2rUiYIUn8SdydpE1VnyKBa+6wnLmsWgudLHHSnRTzmqFWI6qOYnn8hJtt86OzVsSyL3LpRKegVdQ=="},{"salt":"q0bMT41oWtcW3cMnTG+MzA==","iv":"sYujKlvIt1fipt1B","ct":"ta2ZUDQ99HyJY9aL+LNK9otVNVKuUDivYCc3FCFNA0JHtMBSfX5NuetVhJ1FaFd+3FoC9XFxjQkpI4cPZ7k/p3aB6Jh0TwlBbOqkYgNpuDHgQxwNmlNkLEvIcF5reYhfcQ78kPr+ZQRVIu9zFyQ6r8A/p7QdAvWPMCSDkKTzKk+CAjrqXg=="}]},{"nome":"Ricardo Adriano","locks":[{"salt":"x27XvvFBZ7xXG7SI/S4JBQ==","iv":"ck0090YGbJei54bO","ct":"U8a4tvFQKZHnM6w1aD5jfqTMFUW0Cmyy4IZ32JTl8rFOXrtyxWCz8G9GLSzMuVmpZh2DQU7PMM2ofO9yHfzfKLEolzuaaLMo/SOyWoJFEgTh9TdKja2rKI3ZSGKEnC9hES4oeXfxgDBasg49evQ1wh25w185f5c+qNgEWRD0WEtYPgkMiw=="}]},{"nome":"Ricardo Mah","locks":[{"salt":"7W1kAh7/xcAp5TKAwEoSAQ==","iv":"xwWtZ9/hDxj0++NY","ct":"MtXuR34SLRygCQOQRJDW3D5Jj/8Vd6dEk0hqDFyx3EpCMywq10KMygKqWi+JOYekT0dsnxpqjHpbsZHa0ct+KP7uU4HkNDVeVcrY38lqromNkxtDmT79QcDajTRA7Ug7yJGPT6HAMZ+qxl4E6dU33EH3r/DOmNewaVOg7YpPwfRZGaLmfg=="}]},{"nome":"Roveda","locks":[{"salt":"GJPcrtAx0e6KPGZ/uLW2jQ==","iv":"exdO9fAgmFA8kXMC","ct":"TiRN5RjVJwrVaYUgO/4ONpjxsja9DRrt9Z41OXwY5GFJ8zs3HGEmIj/gGtfeblLD0DitQL2L0p0I5muUYe10fw8Jcv2s7ZNzkZugXQ/5J0v36lDy+X9LKHQNul3om8YBlNmiLS1oEhtgw9zU73RXkC1utrGs0P2qIKMBBPc+JSO26+47"}]},{"nome":"Tayna","locks":[{"salt":"d0b8TKkBfzlApd0zdVG7sQ==","iv":"9QmJMpyUb4K48d3T","ct":"WJ9Lcfxb0y2nkkaud0DzXJtfziKRAeBpIbx0dYg/VLrhl1e4b5VOxlfgVLHogtXCKfrucUPDCOkp7VWa/vYyLxUpp7B1Fkm2OiGk0nyxKDWZ2Fjj/q8z6SBR+eZcVBo+KdIK0XAGyXYMXoH66h7UO4S3CEX7Z9pOtoEvmGNTBQo4Yhra0DE="}]},{"nome":"Thiago","locks":[{"salt":"SsbTRhlX4ov7XNqIRwkobg==","iv":"B+I0mxdWm9e4/rym","ct":"UmLfclggcrTnDeQSg9oQjHvyD+JzVyTV87mBQ6CW37b0lpU4H+bSWB5z5AJvUwCBiT1KzV9nHenGAeczDmUQ5XkuXonddniz6POTrxd4r4VaEL/m92vdKkzbrT87rg51c3kr6Rfv8WYCwFAg1dWB82rCtgGlULoHu6jrRzWOb+ucooDjqQ=="}]},{"nome":"Vó Maria","resp":true,"locks":[{"salt":"joWq1sq52BBRIchPlW7aZA==","iv":"P9mXaVAqbaUVz08d","ct":"3IEhB9bMdCv8Yt1GnfvUujz7e48suKWvCwfEkiKJ3U9UrGUY88hMEpDsj+OR5ker5Hs8d/azBMtMqx3IPXx5O+oEx7aIP8wGHaPddOE0dU+3Es+EFNGkz1Sjxwh1PGbtFzUTGebXy5K2GZTc83WBUFeDM+fvo2lHIjP66OdZRrsQ2SdsvXxCH1Jr"}]}]}</script>
+<script type="application/json" id="dados">{"id":"KdaX27qV","titulo":"Amigo secreto da família Adriano","iter":200000,"supa":{"url":"https://hfdzwudyxkldkwsyfpox.supabase.co","key":"sb_publishable_7Sejtk_fNkfgA17kYuMSFQ_S_paRx_9"},"pessoas":[{"nome":"Adriana"},{"nome":"Ana Carol"},{"nome":"Bernardo","resp":true},{"nome":"Bianca"},{"nome":"César"},{"nome":"Clara","resp":true},{"nome":"Danilo"},{"nome":"Fernanda"},{"nome":"Henrique"},{"nome":"Ismael"},{"nome":"Jalmir"},{"nome":"Jane"},{"nome":"Julia","resp":true},{"nome":"Kelly"},{"nome":"Laryssa"},{"nome":"Luciene"},{"nome":"Mariana"},{"nome":"Maurício"},{"nome":"Miguel","resp":true},{"nome":"Ricardo Adriano"},{"nome":"Ricardo Mah"},{"nome":"Roveda"},{"nome":"Tayna"},{"nome":"Thiago"},{"nome":"Vó Maria","resp":true}]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('dados').textContent);
@@ -129,13 +138,13 @@ document.title = D.titulo;
 for (const p of D.pessoas) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'chip'; b.textContent = p.nome; b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('click', () => { sel = p; for (const c of $('#chips').children) c.setAttribute('aria-pressed', String(c === b)); $('#err').textContent = ''; $('#pinlabel').textContent = p.resp ? '4 últimos dígitos do celular do responsável' : '4 últimos dígitos do seu celular'; $('#resp').hidden = !p.resp; $('#pin').focus(); });
+  b.addEventListener('click', () => { sel = p; resetTok(); for (const c of $('#chips').children) c.setAttribute('aria-pressed', String(c === b)); $('#err').textContent = ''; $('#pinlabel').textContent = p.resp ? '4 últimos dígitos do celular do responsável' : '4 últimos dígitos do seu celular'; $('#resp').hidden = !p.resp; $('#pin').focus(); });
   $('#chips').append(b);
 }
 
-async function unlock(p, pin) {
+async function unlock(p, pin, locks) {
   const base = await crypto.subtle.importKey('raw', te.encode(norm(p.nome) + ':' + pin), 'PBKDF2', false, ['deriveKey']);
-  for (const L of p.locks) {
+  for (const L of locks) {
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64d(L.salt), iterations: D.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     try { return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(L.iv) }, key, b64d(L.ct)))); } catch {}
   }
@@ -147,19 +156,46 @@ async function enter(nome, pl) {
   $('#oi').textContent = 'Oi, ' + nome + '!';
   $('#lname').textContent = pl.t; $('#tname').textContent = pl.t;
 }
+const TK = n => 'amigo-tok-' + D.id + '-' + norm(n);
+const getTok = n => { try { return localStorage.getItem(TK(n)) || ''; } catch { return ''; } };
+const setTok = (n, t) => { try { localStorage.setItem(TK(n), t); } catch {} };
+const quando = iso => { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
+async function rpc(nome, pin, token) {
+  const r = await fetch(D.supa.url + '/rest/v1/rpc/abrir', { method: 'POST', headers: { 'apikey': D.supa.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_nome: nome, p_pin: pin, p_token: token || null }) });
+  if (!r.ok) throw new Error('rede');
+  return r.json();
+}
+function resetTok() { $('#tokbox').hidden = true; $('#tok').value = ''; $('#tokmsg').textContent = ''; }
 
 $('#login').addEventListener('submit', async e => {
   e.preventDefault();
   const pin = $('#pin').value.trim();
   if (!sel) { $('#err').textContent = 'Toca no seu nome primeiro.'; return; }
-  if (!/^\d{4}$/.test(pin)) { $('#err').textContent = 'Digita os 4 números finais do seu celular.'; return; }
+  if (!/^\d{4}$/.test(pin)) { $('#err').textContent = 'Digita os 4 números finais do celular.'; return; }
   if (!(window.crypto && crypto.subtle)) { $('#err').textContent = 'Este navegador não conseguiu abrir o envelope. Abre o link no Chrome ou no Safari, fora do app.'; return; }
+  const typed = $('#tok').value.trim().toUpperCase();
+  const token = typed || getTok(sel.nome);
   $('#go').disabled = true; $('#go').textContent = 'Conferindo…'; $('#err').textContent = '';
   try {
-    const pl = await unlock(sel, pin);
-    try { sessionStorage.setItem(SK, JSON.stringify({ nome: sel.nome, pl })); } catch {}
-    await enter(sel.nome, pl);
-  } catch { $('#err').textContent = 'Esses dígitos não abrem esse envelope. Confere e tenta de novo.'; }
+    const r = await rpc(sel.nome, pin, token);
+    if (!r.ok) {
+      if (r.motivo === 'pin' || r.motivo === 'nome') $('#err').textContent = 'Esses dígitos não abrem esse envelope. Confere e tenta de novo.';
+      else {
+        $('#tokbox').hidden = false;
+        $('#tokmsg').textContent = 'Esse envelope já foi aberto' + (r.aberto_em ? ' em ' + quando(r.aberto_em) : '') + '. Pra ver de novo, digita o código que apareceu na primeira abertura. Se não foi você que abriu, fala com o Lucas.';
+        if (r.motivo === 'token' && typed) $('#err').textContent = 'Código errado. Confere e tenta de novo.';
+        $('#tok').focus();
+      }
+    } else {
+      const pl = await unlock(sel, pin, r.locks);
+      $('#tokshow').hidden = true; $('#tokinfo').hidden = true;
+      if (r.primeira && r.token) { setTok(sel.nome, r.token); $('#tokval').textContent = r.token; $('#tokshow').hidden = false; }
+      else { if (typed) setTok(sel.nome, typed); $('#tokinfo').textContent = 'Primeira abertura em ' + quando(r.aberto_em) + '. Este envelope já foi aberto ' + r.aberturas + ' vezes.'; $('#tokinfo').hidden = false; }
+      resetTok();
+      try { sessionStorage.setItem(SK, JSON.stringify({ nome: sel.nome, pl })); } catch {}
+      await enter(sel.nome, pl);
+    }
+  } catch { $('#err').textContent = 'Não deu pra conferir agora. Confere a internet e tenta de novo.'; }
   $('#go').disabled = false; $('#go').textContent = 'Abrir meu envelope';
 });
 
@@ -176,7 +212,7 @@ for (const b of document.querySelectorAll('.sair')) b.addEventListener('click', 
   try { sessionStorage.removeItem(SK); } catch {}
   me = null; sel = null;
   $('#env').classList.remove('open'); $('#env').setAttribute('aria-label', 'Envelope lacrado');
-  $('#lname').textContent = '?'; $('#pin').value = ''; $('#resp').hidden = true; $('#pinlabel').textContent = '4 últimos dígitos do seu celular';
+  $('#lname').textContent = '?'; $('#pin').value = ''; resetTok(); $('#tokshow').hidden = true; $('#tokinfo').hidden = true; $('#resp').hidden = true; $('#pinlabel').textContent = '4 últimos dígitos do seu celular';
   for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false');
   $('#login').hidden = false; $('#closed').hidden = true; $('#opened').hidden = true;
 });
