@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo secreto</title>
+<meta name="claude:search" content="Página de amigo secreto: cada participante escolhe o próprio nome, confirma com os quatro últimos dígitos do celular (no caso de crianças, os dígitos do responsável) e abre um envelope com o nome de quem tirou. Visual de cartão de Natal em verde-pinheiro, vermelho e dourado, com pisca-pisca piscando no topo, neve caindo e um envelope lacrado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso e brincalhão, bilhete de fim de ano entre amigos
+   IDEA: um envelope lacrado com o nome escrito no cartão de dentro
+   PICTURE: envelope grande que abre a aba e sobe o cartão
+   COLOUR and TYPE: verde-pinheiro dominante, vermelho de laço, dourado de lacre; DM Serif Display + Nunito Sans
+   LAYOUT: faixa verde com envelope e painel lado a lado */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f4,#0a1712);--ink:light-dark(#13201a,#e8f1ec);--mut:light-dark(#56675e,#9db2a7);--card:light-dark(#fff,#12241b);--line:light-dark(#d9e3dd,#22382d);--pine:#123f2f;--red:#c8243a;--gold:#e7b54a;--paper:#fffdf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding-top:clamp(64px,8vw,96px);background:var(--pine) radial-gradient(circle at 12% 18%,#1f5d45 0,transparent 42%) ;color:#f1f7f3}
+.hero>.wrap{position:relative;z-index:2}
+.kicker{font-size:15px;font-weight:800;color:var(--gold);margin:0 0 6px}
+.familia{font-family:"Great Vibes",cursive;font-size:clamp(42px,7.5vw,66px);line-height:1.05;color:var(--gold);margin:0}
+/* pisca-pisca */
+.lights{position:absolute;top:0;left:0;right:0;height:56px;z-index:3;pointer-events:none}
+.lights svg{position:absolute;inset:0 0 auto;width:100%;height:30px}
+.bulb{position:absolute;top:16px;width:12px;height:19px;margin-left:-6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:pisca 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.bulb::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#2b3b33}
+.bulb:nth-child(odd){transform:rotate(-14deg)}.bulb:nth-child(even){transform:rotate(14deg)}
+@keyframes pisca{0%,100%{opacity:1;box-shadow:0 0 12px 4px var(--c)}50%{opacity:.35;box-shadow:0 0 2px 0 var(--c)}}
+/* neve */
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.8;animation:cai linear infinite}
+@keyframes cai{to{transform:translate3d(var(--x),110vh,0)}}
+@media(prefers-reduced-motion:reduce){.bulb,.snow i{animation:none}.snow{display:none}}
+h1,h2,.big{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:32px}
+h3{font-size:16px;font-weight:800;margin:22px 0 8px}
+.sub{color:#bcd3c7;margin:.5em 0 0;max-width:48ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+.panel{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px -24px #0008}
+.panel p{margin:.4em 0}
+.mut{color:var(--mut);font-size:14px}
+/* envelope */
+.env{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:4/3;perspective:900px;cursor:pointer;border:0;background:none;padding:0;display:block;margin-top:24%}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.env>div{position:absolute;inset:0;border-radius:10px}
+.e-back{background:#a51d30}
+.letter{inset:6% 7% 10%!important;background:var(--paper);color:#13201a;border-radius:8px;display:grid;place-content:center;text-align:center;padding:12px;box-shadow:0 2px 8px #0003;transition:transform .7s cubic-bezier(.2,.8,.2,1) .45s;z-index:1}
+.letter small{display:block;font-size:13px;color:#6b5a4a;letter-spacing:.02em}
+.letter .big{font-size:clamp(28px,5vw,42px);color:var(--red);margin-top:4px;overflow-wrap:anywhere}
+.e-front{background:linear-gradient(160deg,#d4283f,#b01f33);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:2;box-shadow:inset 0 -6px 0 #0001}
+.flap{background:linear-gradient(180deg,#e0334a,#c4243a);clip-path:polygon(0 0,100% 0,50% 56%);transform-origin:top;transition:transform .5s ease,z-index 0s .25s;z-index:3}
+.env>.seal{inset:auto;left:50%;top:44%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d27c,var(--gold) 55%,#b8862a);box-shadow:0 3px 6px #0004;z-index:4;display:grid;place-content:center;font:800 22px "DM Serif Display",serif;color:#7a5517;transition:opacity .25s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-46%)}
+.env:not(.open):hover .seal{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.flap,.letter,.seal{transition:none!important}}
+/* form */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{font:600 16px inherit;font-family:inherit;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+label{display:block;font-weight:800;margin-top:16px}
+input,textarea{font:16px inherit;font-family:inherit;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);color:var(--ink)}
+input.pin{letter-spacing:.5em;font-size:22px;max-width:170px;text-align:center}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{font:800 16px inherit;font-family:inherit;min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.6;cursor:default}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font:14px inherit;font-family:inherit;cursor:pointer;padding:10px 0;min-height:44px}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin-top:8px}
+.tirou{font-size:clamp(40px,7vw,56px);color:var(--red);margin:.1em 0 .2em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.env{max-width:340px;margin-top:44%}}
+</style></head><body>
+<section class="band hero"><div class="lights" id="lights" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap">
+  <p class="kicker">Amigo secreto</p>
+  <h1>Merry Christmas</h1>
+  <p class="familia">da família Adriano</p>
+  <p class="sub">Escolha seu nome, confirme com os 4 últimos dígitos do seu celular e abra o envelope. Só você vê quem tirou, e o sorteio é um só: abrir de novo mostra sempre o mesmo nome.</p>
+  <div class="stage">
+    <button class="env" id="env" type="button" aria-label="Envelope lacrado">
+      <div class="e-back"></div>
+      <div class="letter"><div><small>Você tirou</small><div class="big" id="lname">?</div></div></div>
+      <div class="e-front"></div>
+      <div class="flap"></div>
+      <div class="seal" aria-hidden="true">A</div>
+    </button>
+    <div class="panel">
+      <form id="login">
+        <h2>Quem é você?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Seu nome"></div>
+        <div id="pinbox"><label for="pin" id="pinlabel">4 últimos dígitos do seu celular</label>
+        <input id="pin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" pattern="\d{4}" placeholder="0000"></div>
+        <p class="mut" id="resp" hidden>Esse envelope só abre com o celular de um dos responsáveis.</p>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" id="go" type="submit">Abrir meu envelope</button>
+      </form>
+      <div id="closed" hidden>
+        <h2 id="oi">Oi!</h2>
+        <p id="lacrado">Seu envelope tá lacrado. Toca nele, ou no botão, pra ver quem você tirou. Confere se ninguém tá olhando a sua tela.</p>
+        <button class="btn" id="abrir" type="button">Abrir envelope</button><br>
+        <button class="link sair" type="button">Não é você? Sair</button>
+      </div>
+      <div id="opened" hidden>
+        <p>Você tirou</p>
+        <div class="big tirou" id="tname"></div>
+        <p>Guarda segredo até o dia da troca. Esse nome é seu e não muda: o sorteio já foi feito uma vez só pra todo mundo.</p>
+        <button class="link sair" type="button">Sair deste aparelho</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script type="application/json" id="dados">{"id":"KdaX27qV","titulo":"Amigo secreto da família Adriano","iter":200000,"pessoas":[{"nome":"Adriana","locks":[{"salt":"OnlpEoPGl105eI5nA8FHCg==","iv":"VqZhoukNIYgPneEs","ct":"rBOVwfpB/7SIJu3pDwZiVIBJxDQjBH9sYxDAE34kjkE0qtBvMPEpngmPKwZppahyVSRPbJfzjIXcxGfaXGQQsK7gyoJ3SCTLazWLmVD/fDyhQJM9dGPK6i+/TDRff94pZHHAiCBfcK9qPWFbiKEeJfiFkwdytB6b8DnD5+dOhRs9QQHe0Hg+"}]},{"nome":"Ana Carol","locks":[{"salt":"kviBfnAO2CwJhYcBkP9qFw==","iv":"Z0sjKy63Lkh/ndDE","ct":"kqQWrnTBd+k/mFloYTc9Gexyj4HZSgc7uoL5sfAKnoLzd818iJleXpSFCzpI8ye8A3cmsR7jwpmpIiuLZ3I7hQX40eJVRci3iiUWp0fe/uV/9zmmITx0sdlOln1QKlZw6tnDOX+4Xt7kS0i7/TKQycxZWQQ5cJYIWSJDN6nfj7/IkAc="}]},{"nome":"Bernardo","resp":true,"locks":[{"salt":"YfstfIV171LErv6QPoSP/Q==","iv":"aTE0Bj2yY9shI0ix","ct":"6cPN+DwmsXC8NSmm4ji2kMI1r3gB3eU2PiXm5aRrcCEOcPQWUSBoVLTCd+JNpzarEm1W+vQV2FtjGcFy/rxE09eT8tyBzRkcHdPi4ALmOv+wRt9g2sVMU+/qPYMGfmhqiAO42kZgi4gnmlWEvDCBAhmJ5HGzRKrn3LbR/wGXVLEfZoBzxw=="},{"salt":"e2q+qUqql+53sNCQ1DocyA==","iv":"qxLKW6lOkEvunO2R","ct":"y+vfS+wuv9IkBLC5d+3gmWdyLQ8Mf8DUQhqF4BKnUBJEkhcJAuXZaKjvu+s/cbMfqJDIz3D/jMuHZsVU5BqP6blsdHJUeffZweR4AcGMsHAFyuj9ssH1b6EiFjJ9D0Ich+IKGUTOhQTykyR3ovvDsVwTmKwGBPoTT5iVYAstntch05NQLg=="}]},{"nome":"Bianca","locks":[{"salt":"vAumQO2S8G792qJnzFj9tg==","iv":"pPnfyRvYkfEJRtpC","ct":"6qKGe0hpxV2kRF0RYyCkCsYa5TuZn05TVlOVu7CvnsCQOnvrV1vMk4XUdJScPNNPEzylOlkwjIDtWVJxima19+63w0cXCCwuHrAZFOQqlTdXaJxWCZOILntnC/99glP2DllK8HcvOE2KJIhzyY89zyXykqed7z4X1fJh3ZdMr6WmbOmrkUdn1w=="}]},{"nome":"César","locks":[{"salt":"Assl/yFCK2nJXK3rZ/wjUg==","iv":"8zf7V/D51HmdTDWj","ct":"A1ZHGL3zbG1WR9n/u2U9iLNk3FyJYeb6Nua4QCS+qDFI+azRQ3RSGLSXpL6MVJfGHb8d+x6EFfPiZHwGRYskABNDwTjJv0U8wgOSjyraZRHCbYMQtX3QiNMx2AByaDU78LhZM4KLmrcEFjjf5r+IJg6+KVCqDT9aReYl8hzlgL11ku+l5g=="}]},{"nome":"Clara","resp":true,"locks":[{"salt":"XoTGoD7v5b52UnfFHvhy9w==","iv":"4TgZje3QnQKuVxLC","ct":"DbXunt1zQqpr2X1rCJ6RzX2NC5bm8nBxtc9qitl3QFNVQWdo0oquKnDbmhPk7KVS+Xcm1NH1DsPVcM8cKgl6l7sz12x2/NBo6wz/vqd6DI/PKe/+/79LRkBZDusy10CZFnhb1R8ildXUDLfssz3+nxy/doz9dLLe3jHUVNicCQlKkjASH826"},{"salt":"o8XZa7Xm9Urpz/97rYe/fg==","iv":"qUacWb686CL5BOsq","ct":"WxD8dScmAjMTodgmKW9h/BlujTVAtCipOZC2maqucuxcRK3klJTnPK9n6+715wWZiJQcbg7geHIjI7UNYqid32IIISXNCW7jXRZlnQilDF1EkrALOUbXVq9BQ1wMK81Yz1LsRXROaMTMxgy7B9/hk8KPLuddktGi8LiOx9wprXQqixcezLks"}]},{"nome":"Danilo","locks":[{"salt":"WWsMDdxdpAhcUWqXJ9Lk1w==","iv":"CBBPOkl2K+AiZFWU","ct":"fSSgflsNZ28OWdr4hbqLwraSjcUBOBl9wjiISjEZwKqseX5K5PLbCF92BFPeRzJCnQJFLO/m2uawdaAfN0syfHAWV8KGqeDyieElRzIkcTX/lWQGlwxXDkeSHZHtmvAY3VOKNYVntdOr1GCk73rFr77388d62XzzfUlCw1zYR1VmlLKQa+8="}]},{"nome":"Fernanda","locks":[{"salt":"hPhxHCYQUDuLp5hA3mP7Vw==","iv":"1b+8nR+j9bTKLFRz","ct":"Ls9sM4qmp9kIPEP+GtRVZ/2HsvVEYwrzMPNlyY2axN5TZZbekwE8WQGcdPpXtg0w4D3oLZDPaRQRP0aY2sxlbz17TvdLGoeGHj926A54a0UmZRMJlVr8sMXWK8FjX+jPtS5SKHwgtF/fWbmKJHX6/b/b85lVL3wF8vjxm+wlZetUi6YId1g="}]},{"nome":"Henrique","locks":[{"salt":"gjRhqyei4089lTx7A25JGg==","iv":"4r117OKjoYA2TkDR","ct":"DeejTkreJoGogTMVhrPEMgNOiGt1/YENSCoYLtfhlGtssBkQzGFS3aAGsv1b7LRoy6EJLeZH/Z+jD8uCeqstDvIqnc+9dFYi4NEex37dpUmtYz+DTsvBMYhobeJhFn841g8rWN3pN9CMu7V3ozvasqDfN7sXSrffJ4YRh6oP9PtT9uFlXA=="}]},{"nome":"Ismael","locks":[{"salt":"jD6v4YdOQ20iDFg6zU7alA==","iv":"5LoHJ0LhBbsWaHUI","ct":"C5qwqUuRR/q5Yqmyhz2J/ZhislsR+G9sXzKSognZDNSfwRUCMPmElSllV3ZQhfr3bYbJ52YE3w1NO5AvVtMIPZYDqv0+mM4dZ4yHNnsQfP9oj3PL+M5IIXQrGQWeHNUmMi/jUEEoziQ2EnF8SCIYFVd4QZ1DrqGhqqIxBypVv20riqpuy64V"}]},{"nome":"Jalmir","locks":[{"salt":"PJ9lsuZguAZ1/l9DDnlW4Q==","iv":"gW1PAWMVc3FMlkj1","ct":"qxTrfHi5Nvi+leB3UcKqDDogxEnVWL6MBvVfU6JJhq0sROySrQmF3J/+MzbY7HQTwlwcK9t4rjEdue5CTY/huIMnUM74gPjdW01jFHktBmDsYFZ/VGh2g62x5B0L+tDQinBLL09De6ab8mp/kR9xUidXUhQ8ErYKpnLzr/yvPddIknjuPlA="}]},{"nome":"Jane","locks":[{"salt":"OF8h2/mIR+LhMfH3rDpfSw==","iv":"rrsmQ4lS1bpI72qJ","ct":"Mw6PIcLugHUetnbWKPIGUmH1HQQcQBqF2zt0s0vWJjtQeXkAvlKqNxA2N2yK0/5c5lpHRgu1vqtrV7wmr7PY0L8Roo71QBsAtTV355tCQU6WZy1Hv0Ojgep+cuAEUPKwckv3TTlFAGizbETr6b1Bgvh7vma2dPjDTPKWk2QuXlswDvY5"}]},{"nome":"Julia","resp":true,"locks":[{"salt":"8kz5Qy62ygff/ADXsG55OQ==","iv":"jIxbbE1mSGTd//8b","ct":"yHIJzoC8IUrjhELLJvEUa/RoCLrkRQ5XWmNzIQqa+w6EXDn3ZkxIFX2iiTAiQnK/VMOmQUQwGQF9gFl0lPjfyiUiE9/fu40rg+ooVXu8agi5/zb2kD/p7MVW9O6BtRpNxTf4PyS75/SyRyTWnbVNLpOlX/zGNICGzcug7BtYGSILNtuiXbihJg=="}]},{"nome":"Kelly","locks":[{"salt":"tZQVeHjEWb9yQQeSIdQL2w==","iv":"sMtL6xvlRPlRjY2h","ct":"OjSHCnm/e4uLh5rPHHkb0dh9yxW7I8viHg8pk6xYLKsyUVDGy4S4Iql2M5gOg6cp2zh+hB35iasfFutP5a0qPUNw0yj19w+EMU+VOi2Ju+2GgUuuuY7EBCpsfp3dfB6gt0ZY5HIjFdVbITaO8uWC3pZnmJC2jdenBI8lo7VmcCvXMmbL"}]},{"nome":"Laryssa","locks":[{"salt":"6+cs27/weZF8Bk8K3BYTyQ==","iv":"HYvYYxx0g8icUryo","ct":"7maLAgOjgIuE27XhnqOGZH/kbNNJoqEegUvxMPMrT6ATMa8tmsMgrWFlUl8qptmy2lUCHGRCkk5x0vhOYgCPeLgn/GIEmq7OgxXG5sKat8Qj78dJsU45/uB0+HCVb/Otu7uQL+uxWRjysYRVTrGLAlSty2bkiu2kAFRuNBjIxNpgxIos9jGObc06wR7/CQ=="}]},{"nome":"Luciene","locks":[{"salt":"0EqR0tpMrEVaQf2XRYpN3A==","iv":"HyrhiiEmjwPrzy0k","ct":"eQoGZARvNfT+WDtouKH3KJKfR4el9CSPAN8b7A9BjwvtlkRRyIvixoLg1KpaG65uz2uzUBjkrFWh/Dd7qnNEY8Q91raOSccDb7bXCyw0WdD10TYDFvYbQrDKoMgcJ2sXqdjx9UXNNwmTlUuc6PbEJnNhvkKv5+Efkcav2Y9vhIwQtABT"}]},{"nome":"Mariana","locks":[{"salt":"Cs/Gpg75T+7u9ZHCKKM8OQ==","iv":"oEgy+g2bVuDzBnyq","ct":"cqQysa2JB7YObbvqgZuQCH6RhkCl/xY5QsEZToy888UQGmUlFx+dKi1yioRX7wpljw10aFvI34bwnbdA/9GpUXjanhg8e1GG8UNq5SEWgy3g+2bdRT2ZeQWPDsNmScgdSszNCmfMmgELp756lxc6EIrobs7CJJDyJEpqtn2n2xtTngB/q4ie9Q=="}]},{"nome":"Maurício","locks":[{"salt":"cTpgOrEKuZ8P2kcrBHOJAA==","iv":"xLfgVqJao9cI/7qE","ct":"1Xk5y0LnacyJsQjLAwCisQQbtW3PLKUTsZ8YbVJwD7cKI2TqpRSWLQtj+GOxBGgYNue/wNUXtFybTzNG0kQRRpp37FcarJsK3K6GcB4aqOYL3GdzPub5u76Hrv3/pnyjmW/KA9QEkCao53bjZubTaf0MvqbODLK4J66XMpBciNTu8IEedw=="}]},{"nome":"Miguel","resp":true,"locks":[{"salt":"xLl9C4upT25KRTOdWmFu0g==","iv":"27wOomeeB3ED7hlK","ct":"q+gLF/Va89q8fcnp0o93ozQ1eaOHk2LHErHIwHeMM0txI+fVB4cmw4qVnU8raHbIz1Sc++pl4SPE8GuAHIf6U9WGryONCXYn9T3o3j2rUiYIUn8SdydpE1VnyKBa+6wnLmsWgudLHHSnRTzmqFWI6qOYnn8hJtt86OzVsSyL3LpRKegVdQ=="},{"salt":"q0bMT41oWtcW3cMnTG+MzA==","iv":"sYujKlvIt1fipt1B","ct":"ta2ZUDQ99HyJY9aL+LNK9otVNVKuUDivYCc3FCFNA0JHtMBSfX5NuetVhJ1FaFd+3FoC9XFxjQkpI4cPZ7k/p3aB6Jh0TwlBbOqkYgNpuDHgQxwNmlNkLEvIcF5reYhfcQ78kPr+ZQRVIu9zFyQ6r8A/p7QdAvWPMCSDkKTzKk+CAjrqXg=="}]},{"nome":"Ricardo Adriano","locks":[{"salt":"x27XvvFBZ7xXG7SI/S4JBQ==","iv":"ck0090YGbJei54bO","ct":"U8a4tvFQKZHnM6w1aD5jfqTMFUW0Cmyy4IZ32JTl8rFOXrtyxWCz8G9GLSzMuVmpZh2DQU7PMM2ofO9yHfzfKLEolzuaaLMo/SOyWoJFEgTh9TdKja2rKI3ZSGKEnC9hES4oeXfxgDBasg49evQ1wh25w185f5c+qNgEWRD0WEtYPgkMiw=="}]},{"nome":"Ricardo Mah","locks":[{"salt":"7W1kAh7/xcAp5TKAwEoSAQ==","iv":"xwWtZ9/hDxj0++NY","ct":"MtXuR34SLRygCQOQRJDW3D5Jj/8Vd6dEk0hqDFyx3EpCMywq10KMygKqWi+JOYekT0dsnxpqjHpbsZHa0ct+KP7uU4HkNDVeVcrY38lqromNkxtDmT79QcDajTRA7Ug7yJGPT6HAMZ+qxl4E6dU33EH3r/DOmNewaVOg7YpPwfRZGaLmfg=="}]},{"nome":"Roveda","locks":[{"salt":"GJPcrtAx0e6KPGZ/uLW2jQ==","iv":"exdO9fAgmFA8kXMC","ct":"TiRN5RjVJwrVaYUgO/4ONpjxsja9DRrt9Z41OXwY5GFJ8zs3HGEmIj/gGtfeblLD0DitQL2L0p0I5muUYe10fw8Jcv2s7ZNzkZugXQ/5J0v36lDy+X9LKHQNul3om8YBlNmiLS1oEhtgw9zU73RXkC1utrGs0P2qIKMBBPc+JSO26+47"}]},{"nome":"Tayna","locks":[{"salt":"d0b8TKkBfzlApd0zdVG7sQ==","iv":"9QmJMpyUb4K48d3T","ct":"WJ9Lcfxb0y2nkkaud0DzXJtfziKRAeBpIbx0dYg/VLrhl1e4b5VOxlfgVLHogtXCKfrucUPDCOkp7VWa/vYyLxUpp7B1Fkm2OiGk0nyxKDWZ2Fjj/q8z6SBR+eZcVBo+KdIK0XAGyXYMXoH66h7UO4S3CEX7Z9pOtoEvmGNTBQo4Yhra0DE="}]},{"nome":"Thiago","locks":[{"salt":"SsbTRhlX4ov7XNqIRwkobg==","iv":"B+I0mxdWm9e4/rym","ct":"UmLfclggcrTnDeQSg9oQjHvyD+JzVyTV87mBQ6CW37b0lpU4H+bSWB5z5AJvUwCBiT1KzV9nHenGAeczDmUQ5XkuXonddniz6POTrxd4r4VaEL/m92vdKkzbrT87rg51c3kr6Rfv8WYCwFAg1dWB82rCtgGlULoHu6jrRzWOb+ucooDjqQ=="}]},{"nome":"Vó Maria","resp":true,"locks":[{"salt":"joWq1sq52BBRIchPlW7aZA==","iv":"P9mXaVAqbaUVz08d","ct":"3IEhB9bMdCv8Yt1GnfvUujz7e48suKWvCwfEkiKJ3U9UrGUY88hMEpDsj+OR5ker5Hs8d/azBMtMqx3IPXx5O+oEx7aIP8wGHaPddOE0dU+3Es+EFNGkz1Sjxwh1PGbtFzUTGebXy5K2GZTc83WBUFeDM+fvo2lHIjP66OdZRrsQ2SdsvXxCH1Jr"}]}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('dados').textContent);
+const $ = s => document.querySelector(s);
+const te = new TextEncoder(), td = new TextDecoder();
+const norm = s => s.normalize('NFC').trim().toLowerCase();
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const SK = 'amigo-' + D.id;
+let sel = null, me = null;
+
+document.title = D.titulo;
+
+for (const p of D.pessoas) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = p.nome; b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => { sel = p; for (const c of $('#chips').children) c.setAttribute('aria-pressed', String(c === b)); $('#err').textContent = ''; $('#pinlabel').textContent = p.resp ? '4 últimos dígitos do celular do responsável' : '4 últimos dígitos do seu celular'; $('#resp').hidden = !p.resp; $('#pin').focus(); });
+  $('#chips').append(b);
+}
+
+async function unlock(p, pin) {
+  const base = await crypto.subtle.importKey('raw', te.encode(norm(p.nome) + ':' + pin), 'PBKDF2', false, ['deriveKey']);
+  for (const L of p.locks) {
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64d(L.salt), iterations: D.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    try { return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(L.iv) }, key, b64d(L.ct)))); } catch {}
+  }
+  throw new Error('não abriu');
+}
+async function enter(nome, pl) {
+  me = { nome, t: pl.t };
+  $('#login').hidden = true; $('#closed').hidden = false;
+  $('#oi').textContent = 'Oi, ' + nome + '!';
+  $('#lname').textContent = pl.t; $('#tname').textContent = pl.t;
+}
+
+$('#login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('#pin').value.trim();
+  if (!sel) { $('#err').textContent = 'Toca no seu nome primeiro.'; return; }
+  if (!/^\d{4}$/.test(pin)) { $('#err').textContent = 'Digita os 4 números finais do seu celular.'; return; }
+  if (!(window.crypto && crypto.subtle)) { $('#err').textContent = 'Este navegador não conseguiu abrir o envelope. Abre o link no Chrome ou no Safari, fora do app.'; return; }
+  $('#go').disabled = true; $('#go').textContent = 'Conferindo…'; $('#err').textContent = '';
+  try {
+    const pl = await unlock(sel, pin);
+    try { sessionStorage.setItem(SK, JSON.stringify({ nome: sel.nome, pl })); } catch {}
+    await enter(sel.nome, pl);
+  } catch { $('#err').textContent = 'Esses dígitos não abrem esse envelope. Confere e tenta de novo.'; }
+  $('#go').disabled = false; $('#go').textContent = 'Abrir meu envelope';
+});
+
+function openEnv() {
+  if (!me) { $('#pin').focus(); return; }
+  if ($('#env').classList.contains('open')) return;
+  $('#env').classList.add('open'); $('#env').setAttribute('aria-label', 'Envelope aberto');
+  $('#closed').hidden = true; $('#opened').hidden = false;
+}
+$('#env').addEventListener('click', openEnv);
+$('#abrir').addEventListener('click', openEnv);
+
+for (const b of document.querySelectorAll('.sair')) b.addEventListener('click', () => {
+  try { sessionStorage.removeItem(SK); } catch {}
+  me = null; sel = null;
+  $('#env').classList.remove('open'); $('#env').setAttribute('aria-label', 'Envelope lacrado');
+  $('#lname').textContent = '?'; $('#pin').value = ''; $('#resp').hidden = true; $('#pinlabel').textContent = '4 últimos dígitos do seu celular';
+  for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false');
+  $('#login').hidden = false; $('#closed').hidden = true; $('#opened').hidden = true;
+});
+
+{
+  const L = $('#lights'), N = 22, cores = ['#ff3b4e', '#ffd34d', '#3ee07a', '#4db8ff', '#ff8ad8'];
+  let d = 'M0,4';
+  for (let i = 0; i < N; i++) d += ' Q' + (i * 100 + 50) + ',30 ' + (i * 100 + 100) + ',4';
+  L.innerHTML = '<svg viewBox="0 0 ' + N * 100 + ' 30" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#1d2a24" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+  for (let i = 0; i < N; i++) { const b = document.createElement('span'); b.className = 'bulb'; b.style.left = ((i + .5) / N * 100) + '%'; b.style.setProperty('--c', cores[i % cores.length]); b.style.setProperty('--d', (-(i % 3) * .6) + 's'); L.append(b); }
+  const S = $('#snow');
+  for (let i = 0; i < 40; i++) { const f = document.createElement('i'); const z = 2 + Math.random() * 4; f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;opacity:' + (.4 + Math.random() * .5) + ';animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:' + (-Math.random() * 16) + 's;--x:' + (Math.random() * 60 - 30) + 'px'; S.append(f); }
+}
+try { const s = JSON.parse(sessionStorage.getItem(SK) || 'null'); if (s && s.pl) enter(s.nome, s.pl); } catch {}
+}
+</script>
+</body></html>
